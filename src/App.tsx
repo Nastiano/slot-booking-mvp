@@ -1,5 +1,5 @@
 import { Clock, RotateCcw } from 'lucide-react'
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { NavLink, useLocation, useNavigate } from 'react-router'
 import { BookView } from './components/BookView.tsx'
 import { DayView } from './components/DayView.tsx'
@@ -16,6 +16,12 @@ export function App({ repo }: { repo: Repository }) {
   const navigate = useNavigate()
   const onDayView = useLocation().pathname.startsWith('/day')
   const [message, setMessage] = useState('')
+  // Status messages stay readable for a few seconds, then clear (the live region already announced them).
+  useEffect(() => {
+    if (!message) return
+    const timer = window.setTimeout(() => setMessage(''), 4000)
+    return () => window.clearTimeout(timer)
+  }, [message])
   const [day, setDay] = useState<string | null>(null)
   const [bookKey, setBookKey] = useState(0)
   const fail = (error: Error) => setMessage(m.messages.error + error.message)
