@@ -43,4 +43,4 @@ Stack: React 19, TypeScript, Vite, Tailwind CSS 4, TanStack Query, supabase-js.
 
 ## Licence
 
-Not yet decided.
+MIT — see [LICENSE](LICENSE). Demo data and illustrations in this repository are invented.
