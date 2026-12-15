@@ -89,7 +89,7 @@ export function BookView({ services, bookings, busy, onBook, onSeeDay }: Props) 
   const group = (title: string, items: number[]) =>
     items.length > 0 && (
       <div className="grid gap-2">
-        <h4 className="text-sm font-semibold text-muted">{title}</h4>
+        <h3 className="text-sm font-semibold text-muted">{title}</h3>
         <div className="grid grid-cols-[repeat(auto-fill,minmax(5.25rem,1fr))] gap-2">
           {items.map((t) => (
             <button
@@ -136,9 +136,9 @@ export function BookView({ services, bookings, busy, onBook, onSeeDay }: Props) 
         </fieldset>
 
         <section className="grid gap-3" aria-labelledby={`${id}-day`}>
-          <h3 id={`${id}-day`} className="font-display text-2xl font-medium">
+          <h2 id={`${id}-day`} className="font-display text-2xl font-medium">
             2 · {m.book.day}
-          </h3>
+          </h2>
           <DayStrip
             days={days}
             selected={day}
@@ -153,9 +153,9 @@ export function BookView({ services, bookings, busy, onBook, onSeeDay }: Props) 
         </section>
 
         <section className="grid gap-3" aria-labelledby={`${id}-time`}>
-          <h3 id={`${id}-time`} className="font-display text-2xl font-medium">
+          <h2 id={`${id}-time`} className="font-display text-2xl font-medium">
             3 · {m.book.time} <span className="font-sans text-base font-normal text-muted">· {dayLabel(day, m.locale)}</span>
-          </h3>
+          </h2>
           <fieldset
             id={`${id}-times`}
             aria-describedby={err('startsAt') ? `${id}-times-error` : undefined}
@@ -181,7 +181,7 @@ export function BookView({ services, bookings, busy, onBook, onSeeDay }: Props) 
       </div>
 
       <aside className="grid gap-4 rounded-3xl bg-card p-5 shadow-[0_1px_0_var(--color-line)] lg:sticky lg:top-6">
-        <h3 className="font-display text-2xl font-medium">4 · {m.book.details}</h3>
+        <h2 className="font-display text-2xl font-medium">4 · {m.book.details}</h2>
         <p className={`rounded-xl px-3 py-2.5 text-sm font-semibold ${start === null ? 'bg-linen text-muted' : 'bg-sage-soft text-pine'}`} aria-live="polite">
           {start === null || !service ? m.book.pickTime : m.book.summary(serviceName(service), dayLabel(day, m.locale), clock(start))}
         </p>
