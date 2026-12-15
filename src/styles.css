@@ -1,0 +1,49 @@
+@import 'tailwindcss';
+
+/* Slot — "calm clinic": linen paper, deep pine ink, sage for confirmed, coral for what still waits. */
+@theme {
+  --font-sans: 'Figtree Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Fraunces Variable', ui-serif, Georgia, serif;
+  --font-frame: 'Archivo Variable', ui-sans-serif, system-ui, sans-serif;
+  --color-linen: #f6f7f1;
+  --color-card: #ffffff;
+  --color-pine: #1d3328;
+  --color-muted: #536159;
+  --color-line: #dfe3d8;
+  --color-sage: #3f6e4d;
+  --color-sage-soft: #e3ece3;
+  --color-coral: #e07856;
+  --color-coral-soft: #fbe6dd;
+  --color-alarm: #a8321c;
+  --color-ink: #1d3328;
+  --color-frame: #f5f4f0;
+}
+
+html {
+  background: var(--color-linen);
+  color: var(--color-pine);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  min-height: 100svh;
+}
+
+.font-display {
+  font-variation-settings: 'SOFT' 100, 'WONK' 0;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-sage);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
